@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play and Speak | Moderní Angličtina Pardubice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <style>
+        :root { --primary: #9dff00; --dark: #121212; --gray: #f5f5f5; --blue: #5d5dff; }
+        
+        /* FIX PATIČKY: Aby byla vždy dole */
+        html, body { height: 100%; margin: 0; }
+        body { 
+            display: flex; 
+            flex-direction: column; 
+            background: white; 
+            color: var(--dark); 
+            line-height: 1.6; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+        }
+        
+        * { box-sizing: border-box; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; width: 100%; }
+
+        /* HLAVIČKA */
+        header { padding: 20px 0; background: white; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #f0f0f0; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 26px; cursor: pointer; letter-spacing: -1px; }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links li { cursor: pointer; font-weight: 600; font-size: 15px; color: #444; transition: 0.3s; }
+        .nav-links li:hover { color: var(--blue); }
+        .btn-enroll { background: var(--primary); padding: 10px 22px; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none; color: black; font-size: 14px; }
+
+        /* OBSAH - ROZTAŽENÍ */
+        main { flex: 1 0 auto; } 
+        .page { display: none; padding: 60px 0; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero { text-align: center; padding: 40px 0; }
+        .hero h1 { font-size: clamp(38px, 7vw, 70px); font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -2px; }
+        
+        .info-card { background: var(--gray); padding: 40px; border-radius: 30px; border: 1px solid #eee; margin-bottom: 20px; }
+        .price-tag { color: var(--blue); font-weight: 800; font-size: 38px; display: block; margin: 15px 0; }
+
+        /* GRID PRO AKTUALITY A FOTO */
+        .grid-layout { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .gal-img { height: 300px; border-radius: 20px; background-size: cover; background-position: center; background-color: var(--gray); }
+
+        /* PATIČKA - DOLŮ A ŠIROKÁ */
+        footer { 
+            flex-shrink: 0; 
+            background: var(--blue); 
+            padding: 60px 0 40px; 
+            color: white; 
+            text-align: center; 
+            clip-path: ellipse(120% 100% at 50% 100%); 
+        }
+        .footer-logo { font-weight: 800; font-size: 24px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo" onclick="showPage('home')">Playandspeak</div>
+            <ul class="nav-links">
+                <li onclick="showPage('home')">Home</li>
+                <li onclick="showPage('kurzy')">Nabízíme</li>
+                <li onclick="showPage('tabory')">Tábory</li>
+                <li onclick="showPage('aktuality')">Aktuality</li>
+                <li onclick="showPage('foto')">Fotogalerie</li>
+                <li onclick="showPage('kontakt')">Kontakt</li>
+            </ul>
+            <a href="#" class="btn-enroll" onclick="showPage('kontakt')">Zápis</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section id="home" class="page active">
+        <div class="hero">
+            <h1>Begin Your Multicultural Odyssey Here</h1>
+            <p>Moderní výuka angličtiny v Pardubicích pro děti i dospělé.</p>
+        </div>
+    </section>
+
+    <section id="kurzy" class="page">
+        <div class="info-card">
+            <h3>Naše kurzy</h3>
+            <p>Malé skupinky, individuální přístup a hravá výuka.</p>
+        </div>
+    </section>
+
+    <section id="tabory" class="page">
+        <div class="info-card" style="background: var(--dark); color: white;">
+            <h2>Summer English Camp</h2>
+            <p>Příměstské tábory na Dubině u lesa.</p>
+            <span class="price-tag" style="color: var(--primary);">3 450 Kč</span>
+            <p>Termíny: Červenec a Srpen 2026</p>
+        </div>
+    </section>
+
+    <section id="aktuality" class="page">
+        <h2>Aktuality</h2>
+        <div id="cms-news-list" class="grid-layout" style="margin-top:30px;">Načítám...</div>
+    </section>
+
+    <section id="foto" class="page">
+        <h2>Fotogalerie</h2>
+        <div id="cms-photo-grid" class="grid-layout" style="margin-top:30px;">Načítám...</div>
+    </section>
+
+    <section id="kontakt" class="page">
+        <div class="info-card">
+            <h2>Kontakt</h2>
+            <p>Email: info@playandspeak.cz</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-logo">Playandspeak</div>
+        <p>© 2026 Pardubice</p>
+    </div>
+</footer>
+
+<script>
+    function showPage(pId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pId).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    const USER = 'TVUJ_GITHUB_NICK'; 
+    const REPO = 'TVUJ_REPOZITAR';
+
+    async function loadCMS() {
+        // Načtení Aktualit
+        try {
+            const r = await fetch(`https://api.github.com/repos/${USER}/${REPO}/contents/content/news`);
+            const d = await r.json();
+            const out = document.getElementById('cms-news-list');
+            if(d.length > 0) out.innerHTML = '';
+            for(let f of d) {
+                const res = await fetch(f.download_url);
+                const i = await res.json();
+                out.innerHTML += `<div class="info-card"><h3>${i.title}</h3><p>${i.body}</p></div>`;
+            }
+        } catch(e) { console.log("Novinky nejsou."); }
+
+        // Načtení Fotek
+        try {
+            const r = await fetch(`https://api.github.com/repos/${USER}/${REPO}/contents/content/gallery`);
+            const d = await r.json();
+            const out = document.getElementById('cms-photo-grid');
+            if(d.length > 0) out.innerHTML = '';
+            for(let f of d) {
+                const res = await fetch(f.download_url);
+                const i = await res.json();
+                out.innerHTML += `<div class="gal-img" style="background-image:url('${i.image}')"></div>`;
+            }
+        } catch(e) { console.log("Galerie je prázdná."); }
+    }
+    loadCMS();
+</script>
+</body>
+</html>
